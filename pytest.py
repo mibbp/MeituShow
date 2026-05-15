@@ -3,7 +3,7 @@ import cv2
 import numpy as np
 import math
 
-predictor_path = 'D:/dlib-shape/shape_predictor_68_face_landmarks.dat'
+predictor_path = './shape_predictor_68_face_landmarks.dat'
 
 detector = dlib.get_frontal_face_detector()
 predictor = dlib.shape_predictor(predictor_path)
@@ -86,10 +86,10 @@ def BilinearInsert(src, ux, uy):
         y1 = int(uy)
         y2 = y1 + 1
 
-        part1 = src[y1, x1].astype(np.float) * (float(x2) - ux) * (float(y2) - uy)
-        part2 = src[y1, x2].astype(np.float) * (ux - float(x1)) * (float(y2) - uy)
-        part3 = src[y2, x1].astype(np.float) * (float(x2) - ux) * (uy - float(y1))
-        part4 = src[y2, x2].astype(np.float) * (ux - float(x1)) * (uy - float(y1))
+        part1 = src[y1, x1].astype(float) * (float(x2) - ux) * (float(y2) - uy)
+        part2 = src[y1, x2].astype(float) * (ux - float(x1)) * (float(y2) - uy)
+        part3 = src[y2, x1].astype(float) * (float(x2) - ux) * (uy - float(y1))
+        part4 = src[y2, x2].astype(float) * (ux - float(x1)) * (uy - float(y1))
 
         insertValue = part1 + part2 + part3 + part4
 
@@ -131,7 +131,7 @@ def face_thin_auto(src,LStrength,RStrength,Lcen,Rcen,Lrad,Rrad,Center):
 
     # 显示
 #     cv2.imshow('thin', thin_image)
-    cv2.imwrite('C:/Users/mibbp/Pictures/thin.jpg', thin_image)
+    cv2.imwrite('thin.jpg', thin_image)
     
 
 def test():
@@ -146,7 +146,7 @@ def main(LStrength,RStrength,Lcen,Rcen,Lrad,Rrad,Center):
     Lrad = int(Lrad)
     Rrad = int(Rrad)
     Center = int(Center)
-    src = cv2.imread('C:/Users/mibbp/Pictures/pysltest.jpg')
+    src = cv2.imread('pysltest.jpg')
 #     cv2.imshow('src', src)
     face_thin_auto(src,LStrength,RStrength,Lcen,Rcen,Lrad,Rrad,Center)
     cv2.waitKey(0)

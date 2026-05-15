@@ -15,12 +15,12 @@
 
 
 %% read ground truth image
-im  = imread('C:/Users/mibbp/Pictures/sl2.jpg');
+im  = imread('sl2.jpg');
 %im  = imread('Set14\zebra.bmp');
 
 %% set parameters
 up_scale = 3;
-model = 'D:/数值图像分析/SRCNN/model/9-5-5(ImageNet)/x3.mat';
+model = 'model/9-5-5(ImageNet)/x3.mat';
 % up_scale = 3;
 % model = 'model\9-3-5(ImageNet)\x3.mat';
 % up_scale = 3;

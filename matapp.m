@@ -117,15 +117,15 @@ classdef MTXXmlapp < matlab.apps.AppBase
             I = I+light;
 
             if(app.Button_13.Value == true)
-                imwrite(I , 'C:/Users/mibbp/Pictures/Lipstick.jpg');
+                imwrite(I , 'Lipstick.jpg');
                 app.LipStick();
-                I = imread('C:/Users/mibbp/Pictures/Lipstickoutput.jpg');
+                I = imread('Lipstickoutput.jpg');
             end
             
             if(app.Button_15.Value == true)
-                imwrite(I , 'D:/Users/mibbp/PycharmProjects/pythonProject1/BeautyGAN/imgs/no_makeup/test.jpg');
+                imwrite(I , 'BeautyGAN/imgs/no_makeup/test.jpg');
                 app.Makeup();
-                I = imread('D:/Users/mibbp/PycharmProjects/pythonProject1/BeautyGAN/result.jpg');
+                I = imread('BeautyGAN/result.jpg');
             end
             
             
@@ -140,15 +140,15 @@ classdef MTXXmlapp < matlab.apps.AppBase
             
             
             if(app.Button_11.Value==true)
-                imwrite(I,'C:/Users/mibbp/Pictures/pysltest.jpg');
+                imwrite(I,'pysltest.jpg');
                 app.Liquefaction();
-                I = imread('C:/Users/mibbp/Pictures/thin.jpg');
+                I = imread('thin.jpg');
             end
 
             if(app.Button_12.Value==true)
-                imwrite(I,'C:/Users/mibbp/Pictures/bytest.jpg');
+                imwrite(I,'bytest.jpg');
                 app.Mibbp_BigEye();
-                I = imread('C:/Users/mibbp/Pictures/bigEye.jpg');
+                I = imread('bigEye.jpg');
             end
 
             if(app.SRCNNButton.Value == true)
@@ -350,9 +350,9 @@ classdef MTXXmlapp < matlab.apps.AppBase
             value = app.DropDown_2.Value;
             value = round(value);
             value = value - 48;
-%             writetable(value,"D:/MakeupOperation");
-            writematrix(value,"D:/MakeupOperation",'Delimiter',';');
-            pyrunfile("D:/Users/mibbp/PycharmProjects/pythonProject1/BeautyGAN/MakeUp.py");
+%             writetable(value,"MakeupOperation");
+            writematrix(value,"BeautyGAN/MakeupOperation.txt",'Delimiter',';');
+            pyrunfile("BeautyGAN/MakeUp.py");
         end
         
         function results = SRCNN(app,img)
@@ -464,8 +464,8 @@ classdef MTXXmlapp < matlab.apps.AppBase
                 h = preview(obj);
                 while ishandle(h)
                 frame = getsnapshot(obj);  
-                imwrite(frame,"C:/Users/mibbp/Pictures/pic.jpg");
-                app.file = "C:/Users/mibbp/Pictures/pic.jpg";
+                imwrite(frame,"pic.jpg");
+                app.file = "pic.jpg";
                 app.Image = imread(app.file);
                 imshow(app.file,'Parent',app.UIAxes);
                 drawnow
