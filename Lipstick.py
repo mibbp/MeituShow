@@ -252,7 +252,7 @@ def feature(path, color, outside_tuple=(40, 50, 3, 2), inside_tuple=(90, 100, 3,
     (a1, a2, a3, a4) = outside_tuple
     (b1, b2, b3, b4) = inside_tuple
     detector = dlib.get_frontal_face_detector()  # [cy]:人脸检测仪
-    predictor = dlib.shape_predictor("D:/dlib-shape/shape_predictor_68_face_landmarks.dat")  # [cy]:关键点检测器
+    predictor = dlib.shape_predictor("./shape_predictor_68_face_landmarks.dat")  # [cy]:关键点检测器
     image = cv2.imread(path)  # [cy]:读取 输入图像.jpg
     image = resize(image, width=600)  # [cy]:缩放 图像，宽为1200
     print(image.shape)  # [cy]:image尺寸 (高,宽,3)
@@ -359,11 +359,11 @@ def feature(path, color, outside_tuple=(40, 50, 3, 2), inside_tuple=(90, 100, 3,
 
 
 def update(h,s):
-    input_image_path = "C:/Users/mibbp/Pictures/Lipstick.jpg"  # [cy]:输入图像.jpg
+    input_image_path = "Lipstick.jpg"  # [cy]:输入图像.jpg
     lipstick_color = [h,s, 0]  # [cy]:嘴唇颜色
     image_output = feature(input_image_path, lipstick_color)  # [cy]:处理图像
 #     cv2.imshow("output", image_output)  # [cy]:显示 输出图像2.jpg
-    cv2.imwrite("C:/Users/mibbp/Pictures/Lipstickoutput.jpg" , image_output)  # [cy]:保存 输出图像2.jpg
+    cv2.imwrite("Lipstickoutput.jpg" , image_output)  # [cy]:保存 输出图像2.jpg
     # cv2.waitKey(0)
 
 def nothing(x):

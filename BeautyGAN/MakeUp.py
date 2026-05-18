@@ -24,7 +24,7 @@ def preprocess(img):
 def deprocess(img):
     return (img + 1) / 2
 
-imgpath = "D:/Users/mibbp/PycharmProjects/pythonProject1/BeautyGAN/imgs/no_makeup/test.jpg"
+imgpath = "BeautyGAN/imgs/no_makeup/test.jpg"
 
 def main():
 
@@ -52,7 +52,7 @@ def main():
     # for i in range(len(makeups)):
     # operation = 0
     i = 0
-    file_object = open("D:/MakeupOperation.txt", 'r')  # 创建一个文件对象，也是一个可迭代对象
+    file_object = open("BeautyGAN/MakeupOperation.txt", 'r')  # 创建一个文件对象，也是一个可迭代对象
     try:
         all_the_text = file_object.read()  # 结果为str类型
         # print(type(all_the_text))
@@ -75,8 +75,8 @@ def main():
     result = (result * 255.0).astype('uint8')
 
     # print(makeups)
-    imsave('D:/Users/mibbp/PycharmProjects/pythonProject1/BeautyGAN/result.jpg', result)
-    # Img = cv2.imread("D:/Users/mibbp/PycharmProjects/pythonProject1/BeautyGAN/result.jpg")
+    imsave('BeautyGAN/result.jpg', result)
+    # Img = cv2.imread("BeautyGAN/result.jpg")
     # cv2.imshow("change", Img)
     cv2.waitKey(0)
 
